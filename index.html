@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ranya — Our Moments</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+background:#07070c;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:white;
+overflow-x:hidden;
+}
+
+/* floating lights */
+.light{
+position:fixed;
+width:6px;
+height:6px;
+background:#ff4d88;
+border-radius:50%;
+opacity:.25;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(110vh)}
+to{transform:translateY(-10vh)}
+}
+
+.wrap{
+max-width:640px;
+margin:auto;
+padding:50px 18px 100px;
+position:relative;
+z-index:2;
+}
+
+.card{
+background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+border-radius:22px;
+padding:26px;
+margin-bottom:28px;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 30px 80px rgba(0,0,0,.6);
+opacity:0;
+transform:translateY(30px) scale(.98);
+transition:all 1s;
+}
+
+.card.show{
+opacity:1;
+transform:none;
+}
+
+.tag{
+font-size:12px;
+letter-spacing:1px;
+opacity:.6;
+margin-bottom:8px;
+}
+
+.title{
+font-size:22px;
+font-weight:600;
+color:#ff6fa5;
+margin-bottom:12px;
+}
+
+.text{
+line-height:1.8;
+font-size:17px;
+opacity:.95;
+}
+
+.balloon{
+font-size:32px;
+display:inline-block;
+animation:bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.type{
+border-right:2px solid #ff6fa5;
+white-space:nowrap;
+overflow:hidden;
+animation:typing 4s steps(40,end), blink .8s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+button{
+margin-top:16px;
+width:100%;
+padding:16px;
+border-radius:16px;
+border:none;
+font-size:18px;
+font-weight:700;
+background:#ff4d88;
+color:white;
+box-shadow:0 0 0 rgba(255,77,136,.7);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(255,77,136,.6)}
+70%{box-shadow:0 0 0 18px rgba(255,77,136,0)}
+100%{box-shadow:0 0 0 0 rgba(255,77,136,0)}
+}
+
+.reveal{
+display:none;
+margin-top:20px;
+padding:20px;
+border-radius:16px;
+background:rgba(255,77,136,.12);
+border:1px solid rgba(255,77,136,.3);
+line-height:1.8;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating lights -->
+<script>
+for(let i=0;i<25;i++){
+let d=document.createElement("div");
+d.className="light";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=8+Math.random()*8+"s";
+document.body.appendChild(d);
+}
+</script>
+
+<div class="wrap">
+
+<div class="card show">
+<div class="tag">A MEMORY WALK</div>
+<div class="title type">For Ranya</div>
+<div class="text">
+Not a text.<br>
+Not a copy-paste message.<br>
+A built memory.
+</div>
+</div>
+
+<div class="card">
+<div class="tag">FIRST VISIT</div>
+<div class="title">Westside & The Balloon <span class="balloon">🎈</span></div>
+<div class="text">
+That day wasn’t ordinary to me.<br>
+You thought it was casual.<br>
+I knew it wasn’t.<br><br>
+That balloon wasn’t random.<br>
+It was my first quiet signal.
+</div>
+</div>
+
+<div class="card">
+<div class="tag">FIRST DATE</div>
+<div class="title">Benne Dosa</div>
+<div class="text">
+No fancy place.<br>
+No performance.<br><br>
+Just dosa, laughs, comfort.<br>
+And something starting.
+</div>
+</div>
+
+<div class="card">
+<div class="tag">TRUTH</div>
+<div class="title">Small Things Win</div>
+<div class="text">
+Moments nobody posts.<br>
+Conversations nobody records.<br>
+Those are the ones I keep.
+</div>
+</div>
+
+<div class="card">
+<div class="tag">OPEN</div>
+<div class="title">One Last Thing</div>
+<button onclick="openMsg()">Tap Here</button>
+
+<div id="msg" class="reveal">
+I didn’t want to send words.<br>
+I wanted you to feel effort.<br><br>
+
+I choose you — intentionally.<br>
+Clearly.<br>
+Fully.<br><br>
+
+<b>Will you be my Valentine?</b><br><br>
+— Jainam
+</div>
+</div>
+
+</div>
+
+<script>
+/* scroll reveal */
+let cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+cards.forEach(c=>{
+let r=c.getBoundingClientRect().top;
+if(r<window.innerHeight-60){c.classList.add("show")}
+});
+});
+
+function openMsg(){
+document.getElementById("msg").style.display="block";
+}
+</script>
+
+</body>
+</html>
